@@ -1,0 +1,36 @@
+TerraWalk AI  |  Phase 2  |  MuJoCo simulation only
+
+Extract walk.py into the folder containing stand.py and stand_runs/latest.pt.
+Close any open Phase 1 viewer. Open a terminal and run these lines.
+
+cd ~/Desktop/TerraWalkAI
+PY="$HOME/Desktop/FIP/microduck_rl/.venv/bin/python"
+"$PY" walk.py test
+"$PY" -u walk.py train --steps 2048
+
+Run one mode at a time. For a new terminal repeat the cd and PY lines above.
+Continue learning from the last completed walking batch
+"$PY" -u walk.py resume --steps 1024
+Evaluate the saved walking policy without learning
+"$PY" -u walk.py watch --episodes 10
+
+P pauses and resumes. F toggles live and faster playback. Q quits.
+CHECK is frozen evaluation, so training counters do not move. RISE uses the
+Phase 1 balance model to stand from a crouch. MOVE uses a diagonal stepping
+pattern and a new PPO controller for stride length, steering and foot lift.
+The standing actor stays frozen and supplies balance corrections during MOVE.
+Phase 2 runs on CPU and uses the Phase 1 environment and its PPO update code.
+
+One walking decision lasts 0.16 simulated seconds. An attempt includes 1 s
+of standing up and up to 5.12 s of movement. Success requires at least 1 m
+forward after rising, at most 40 cm of lateral drift, and finishing upright
+with limited heading error. This tests flat terrain only.
+The first check uses a random walking policy. Two evaluation attempts run
+every four PPO updates and at the end. Watch mode uses different starting seeds.
+
+Training counts round up to batches of 128 decisions. Each completed batch
+writes walk_runs/latest.pt. Q drops the unfinished batch. Starting train again
+resets walking and backs up a prior walking checkpoint on first save. Resume
+restores the two policies and optimizer from the walking checkpoint. The
+standing checkpoint is never modified. Each run produces a separate CSV.
+Use only your own trusted checkpoints. No trained weights are provided.

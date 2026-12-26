@@ -1,0 +1,33 @@
+TerraWalk AI | Phase 1 | MuJoCo Go2
+Run in the folder containing mujoco_menagerie/unitree_go2/scene.xml.
+
+cd ~/Desktop/TerraWalkAI
+PY="$HOME/Desktop/FIP/microduck_rl/.venv/bin/python"
+"$PY" stand.py test
+"$PY" -u stand.py train --steps 5120
+
+Later, choose one command at a time. Repeat cd and PY lines in a new terminal.
+"$PY" -u stand.py resume --steps 2560
+"$PY" -u stand.py watch --episodes 10
+
+Use P to pause, F to toggle fast playback with fewer frames, Q to quit.
+Add --headless to run with no window. Only start one trainer per directory.
+The first CHECK is the untrained baseline. TRAIN adds exploration. CHECK runs
+without exploration or updates. The training step counter holds during CHECK.
+No external packages beyond MuJoCo 3.10, NumPy and PyTorch are required.
+
+PPO starts randomly on train. Every 256 actions complete one batch and save
+stand_runs/latest.pt. Early exit discards partial batches. Starting a new
+train run archives the old latest.pt on first save. Resume restores weights,
+optimizer, random generator states and counters. Each run writes a new CSV
+of completed episodes. Never load a checkpoint from an untrusted source.
+
+The task is standing from a crouch on flat ground. A fixed PD controller
+tracks leg angles. The policy controls extension, left/right balance and
+front/rear balance. Each 4-second attempt includes a small horizontal push.
+Success requires the last two seconds continuously stable: height 27.5–35.5 cm,
+upright cosine >=0.97, drift below 25 cm, speed below 0.25 m/s and angular
+speed below 0.8 rad/s. No pretrained policy, imitation data or robot hardware.
+This is a custom trainer using the Menagerie Go2 model. It does not modify
+the Unitree RL Gym or Microduck repositories. Model source:
+https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2
