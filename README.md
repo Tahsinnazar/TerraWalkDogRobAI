@@ -1,14 +1,36 @@
-# TerraWalk AI
+# TerraWalkDogRobAI
 
 Standing and forward walking with a simulated Unitree Go2
 
 Muhammad Tahseen Nazar · BS Artificial Intelligence
 
-[Results](#walking-results) · [Roadmap](#roadmap) · [Run locally](#run-locally) · [Training design](#training-design) · [Credits](#credits-and-licensing)
+[Demo](#demo) · [Results](#walking-results) · [Roadmap](#roadmap) · [Run locally](#run-locally) · [Training design](#training-design) · [Credits](#credits-and-licensing)
 
 2 of 8 phases complete. The simulated Go2 can rise from a crouch, balance and walk forward on a flat floor. In ten evaluation trials, it passed the one-metre walking test every time. It travelled 1.88 m with 0.10 m maximum sideways drift in each trial, rounded to two decimal places.
 
 The next goal is to make the dog respond to direction commands. Phases 3–8 are pending.
+
+![TerraWalkDogRobAI walking evaluation](media/TerraWalkDogRobAI-walk-evaluation.png)
+
+## Demo
+
+The Unitree Go2 model in MuJoCo, before standing and walking training.
+
+![TerraWalkDogRobAI Go2 in MuJoCo](media/TerraWalkDogRobAI-go2-mujoco.png)
+
+Early walking training. The robot is learning to step forward while the standing policy keeps providing balance corrections.
+
+![TerraWalkDogRobAI early walking training](media/TerraWalkDogRobAI-walk-training.png)
+
+![TerraWalkDogRobAI walking training demo](media/TerraWalkDogRobAI-walk-training.gif)
+
+[Watch the walking training video](media/TerraWalkDogRobAI-walk-training.mp4)
+
+Saved-policy evaluation. Learning is off. The overlay and terminal show the one-metre walking checks.
+
+![TerraWalkDogRobAI walking evaluation demo](media/TerraWalkDogRobAI-walk-evaluation.gif)
+
+[Watch the walking evaluation video](media/TerraWalkDogRobAI-walk-evaluation.mp4)
 
 ## Why I built TerraWalk AI
 
@@ -154,6 +176,7 @@ Use `train` to initialize a fresh policy for the selected phase. Use `resume` to
 | [walk.py](walk.py) | Walking policy, gait controller, transfer from standing and evaluation |
 | [requirements.txt](requirements.txt) | Python package versions |
 | [phase2-watch.csv](results/phase2-watch.csv) | Ten reported walking evaluations |
+| [media/](media/) | TerraWalkDogRobAI screenshots, GIFs and demo videos |
 | `stand_runs/` and `walk_runs/` | Locally generated weights and logs, excluded from Git |
 | `mujoco_menagerie/` | Separately downloaded Go2 assets, excluded from Git |
 
