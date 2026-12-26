@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+stand_runs/
+walk_runs/
+mujoco_menagerie/
+unitree_rl_gym/
+.cursor/
+.claude/
